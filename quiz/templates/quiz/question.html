@@ -1,0 +1,8 @@
+{% extends "quiz/base.html" %}
+{% block title %}{{ name }} · Вопрос {{ step|add:1 }}{% endblock %}
+{% block content %}<section class="panel"><small>{{ name }} · Вопрос {{ step|add:1 }} из {{ total }}</small>
+<progress max="{{ total }}" value="{{ step }}" aria-label="Отвечено вопросов"></progress>
+<form method="post">{% csrf_token %}{% include "quiz/state.html" %}
+<fieldset><legend>{{ question.text }}</legend><p>Выберите задачу, которую вам хотелось бы попробовать, даже если пока не знаете как.</p>
+{% for answer in question.answers %}<label><input required type="radio" name="choice" value="{{ forloop.counter0 }}"><span>{{ answer.text }}</span></label>{% endfor %}</fieldset>
+<button name="action" value="answer">{% if step|add:1 == total %}Посмотреть результат{% else %}Дальше{% endif %}</button></form></section>{% endblock %}

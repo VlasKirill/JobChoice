@@ -1,0 +1,7 @@
+{% extends "quiz/base.html" %}
+{% block content %}<h1>Какую работу в IT хочется попробовать?</h1>
+<p class="intro">Выберите трек и примерьте на себя задачи команды. В конце вы сможете сравнить профессии и выбрать первую практическую задачу.</p>
+<div class="grid">{% for track in tracks %}<article class="track"><small>{{ track.count }} вопросов · {{ track.roles }} направлений</small>
+<h2>{{ track.name }}</h2><p>{% if track.key == 'main' %}Разработка, качество, инфраструктура, аналитика и управление.{% else %}Обучение моделей, создание приложений, разметка и оценка ответов.{% endif %}</p>
+<a class="button" href="{% url 'play' track.key %}?market={{ market }}">Перейти к квизу</a></article>{% endfor %}</div>
+{% endblock %}

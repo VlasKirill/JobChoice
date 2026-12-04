@@ -1,0 +1,364 @@
+{
+  "ru": {
+    "backend": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/backend-dev/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": 66000, "n": 26},
+        "junior": {"median": 97000, "n": 165},
+        "middle": {"median": 220000, "n": 960},
+        "senior": {"median": 270000, "n": 1238}
+      }
+    },
+    "frontend": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/frontend-dev/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": 45000, "n": 10},
+        "junior": {"median": 92000, "n": 54},
+        "middle": {"median": 180000, "n": 231},
+        "senior": {"median": 240000, "n": 203}
+      }
+    },
+    "qa": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/manual-qa/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": null, "n": 4},
+        "junior": {"median": 98000, "n": 44},
+        "middle": {"median": 170000, "n": 83},
+        "senior": {"median": 180000, "n": 35}
+      }
+    },
+    "aqa": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/qa-automation/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": null, "n": 1},
+        "junior": {"median": 150000, "n": 23},
+        "middle": {"median": 200000, "n": 170},
+        "senior": {"median": 210000, "n": 112}
+      }
+    },
+    "devops": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/devops/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": 87000, "n": 14},
+        "junior": {"median": 130000, "n": 45},
+        "middle": {"median": 240000, "n": 361},
+        "senior": {"median": 290000, "n": 463}
+      }
+    },
+    "product_manager": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/product-management/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": null, "n": 1},
+        "junior": {"median": 110000, "n": 25},
+        "middle": {"median": 230000, "n": 167},
+        "senior": {"median": 310000, "n": 163}
+      }
+    },
+    "project_manager": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/project-management/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": 54000, "n": 16},
+        "junior": {"median": 73000, "n": 71},
+        "middle": {"median": 140000, "n": 259},
+        "senior": {"median": 230000, "n": 142}
+      },
+      "scope": "Категория Hirify Project Management охватывает вакансии управления проектами."
+    },
+    "data": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/data-analytics/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": 95000, "n": 18},
+        "junior": {"median": 95000, "n": 37},
+        "middle": {"median": 220000, "n": 240},
+        "senior": {"median": 270000, "n": 207}
+      }
+    },
+    "systems": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/system-analytics/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": 160000, "n": 22},
+        "junior": {"median": 130000, "n": 33},
+        "middle": {"median": 240000, "n": 574},
+        "senior": {"median": 250000, "n": 614}
+      }
+    },
+    "security": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/soc-secops/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "junior": {"median": null, "n": 1},
+        "middle": {"median": 250000, "n": 11},
+        "senior": {"median": 300000, "n": 8}
+      },
+      "scope": "SOC / SecOps — мониторинг и реагирование на инциденты."
+    },
+    "ml": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/machine-learning/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": null, "n": 2},
+        "junior": {"median": 230000, "n": 7},
+        "middle": {"median": 290000, "n": 57},
+        "senior": {"median": 340000, "n": 109}
+      }
+    },
+    "llm": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/ai-engineering/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "intern": {"median": 45000, "n": 6},
+        "junior": {"median": 95000, "n": 33},
+        "middle": {"median": 230000, "n": 184},
+        "senior": {"median": 290000, "n": 233}
+      },
+      "scope": "Категория Hirify AI Engineer включает разработку LLM-приложений и агентов."
+    },
+    "trainer_label": {
+      "source": "Hirify",
+      "url": "https://hirify.me/salaries/ai-trainer/russia?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "₽/мес.",
+      "grades": {
+        "junior": {"median": 37000, "n": 5},
+        "middle": {"median": 130000, "n": 22},
+        "senior": {"median": null, "n": 4}
+      },
+      "scope": "Общая выборка ИИ-тренеров и разметчиков. Индивидуальные показатели для этих ролей не опубликованы."
+    }
+  },
+  "us": {
+    "backend": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/backend-dev/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 77000, "n": 315},
+        "junior": {"median": 123000, "n": 606},
+        "middle": {"median": 150000, "n": 2006},
+        "senior": {"median": 187000, "n": 8207}
+      }
+    },
+    "frontend": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/frontend-dev/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 77000, "n": 36},
+        "junior": {"median": 106000, "n": 70},
+        "middle": {"median": 152000, "n": 310},
+        "senior": {"median": 189000, "n": 1002}
+      }
+    },
+    "qa": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/manual-qa/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 54000, "n": 23},
+        "junior": {"median": 71000, "n": 101},
+        "middle": {"median": 97000, "n": 119},
+        "senior": {"median": 122000, "n": 139}
+      }
+    },
+    "aqa": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/qa-automation/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 60000, "n": 33},
+        "junior": {"median": 86000, "n": 118},
+        "middle": {"median": 114000, "n": 285},
+        "senior": {"median": 145000, "n": 865}
+      }
+    },
+    "devops": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/devops/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 67000, "n": 87},
+        "junior": {"median": 118000, "n": 193},
+        "middle": {"median": 142000, "n": 891},
+        "senior": {"median": 175000, "n": 4474}
+      }
+    },
+    "product_manager": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/product-management/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 62000, "n": 181},
+        "junior": {"median": 102000, "n": 296},
+        "middle": {"median": 133000, "n": 1689},
+        "senior": {"median": 181000, "n": 8034}
+      }
+    },
+    "project_manager": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/project-management/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 53000, "n": 200},
+        "junior": {"median": 78000, "n": 776},
+        "middle": {"median": 103000, "n": 2638},
+        "senior": {"median": 136000, "n": 5325}
+      },
+      "scope": "Категория Hirify Project Management охватывает вакансии управления проектами."
+    },
+    "data": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/data-analytics/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 53000, "n": 358},
+        "junior": {"median": 78000, "n": 592},
+        "middle": {"median": 100000, "n": 1380},
+        "senior": {"median": 132000, "n": 2551}
+      }
+    },
+    "systems": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/system-analytics/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 53000, "n": 28},
+        "junior": {"median": 85000, "n": 150},
+        "middle": {"median": 100000, "n": 454},
+        "senior": {"median": 129000, "n": 1039}
+      }
+    },
+    "security": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/soc-secops/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 61000, "n": 20},
+        "junior": {"median": 97000, "n": 69},
+        "middle": {"median": 123000, "n": 135},
+        "senior": {"median": 159000, "n": 473}
+      },
+      "scope": "SOC / SecOps — мониторинг и реагирование на инциденты."
+    },
+    "ml": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/machine-learning/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 106000, "n": 294},
+        "junior": {"median": 160000, "n": 179},
+        "middle": {"median": 173000, "n": 489},
+        "senior": {"median": 212000, "n": 2808}
+      }
+    },
+    "llm": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/ai-engineering/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 75000, "n": 443},
+        "junior": {"median": 125000, "n": 496},
+        "middle": {"median": 168000, "n": 1888},
+        "senior": {"median": 200000, "n": 8011}
+      },
+      "scope": "Категория Hirify AI Engineer включает разработку LLM-приложений и агентов."
+    },
+    "trainer_label": {
+      "source": "Hirify",
+      "url": "https://hirify.me/en/salaries/ai-trainer/united-states?period=365",
+      "period": "365 дней по 30 ноября 2026",
+      "measure": "Медиана оплаты в вакансиях с опубликованной зарплатой",
+      "unit": "USD/год",
+      "grades": {
+        "intern": {"median": 58000, "n": 21},
+        "junior": {"median": 42000, "n": 89},
+        "middle": {"median": 105000, "n": 204},
+        "senior": {"median": 163000, "n": 365}
+      },
+      "scope": "Общая выборка ИИ-тренеров и разметчиков. Индивидуальные показатели для этих ролей не опубликованы."
+    },
+    "prompt": {
+      "source": "Global Skill Development Council",
+      "url": "https://gsdcdata.gsdcouncil.org/gsdc/pdf/GSDC-2026-GenAI-Salary-Report.pdf#page=6",
+      "period": "12 месяцев по I квартал 2026",
+      "measure": "Медиана базовой зарплаты. В выборке вакансии, самоотчёты и подтверждённые рекрутерами предложения",
+      "unit": "USD/год",
+      "scope": "Junior соответствует Entry (0–2 года), Middle — Mid (2–5 лет), Senior — Senior (5–9 лет). Число наблюдений по каждому грейду не опубликовано.",
+      "grades": {
+        "junior": {"median": 110000},
+        "middle": {"median": 140000},
+        "senior": {"median": 175000}
+      }
+    }
+  },
+  "remote": {}
+}

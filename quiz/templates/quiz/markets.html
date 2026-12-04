@@ -1,0 +1,4 @@
+<form method="get" class="markets">
+<label for="market">Рынок</label><select name="market" id="market">{% for key, label in markets.items %}<option value="{{ key }}"{% if market == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+<label for="focus">Сравнить по</label><select name="focus" id="focus">{% for key, label in criteria.items %}<option value="{{ key }}"{% if focus == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+<button>Показать</button></form>

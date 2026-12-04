@@ -1,0 +1,10 @@
+<table class="salary-table">
+  <caption>{{ heading }}</caption>
+  <thead><tr><th scope="col">Грейд</th><th scope="col">Медиана{% if series.unit %}, {{ series.unit }}{% endif %}</th><th scope="col">Выборка</th></tr></thead>
+  <tbody>
+    {% for row in rows %}
+      <tr><th scope="row">{{ row.label }}</th><td>{{ row.amount|default_if_none:"Нет данных" }}</td><td>{{ row.sample|default_if_none:"—" }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if series.source %}<p class="salary-source">{{ series.measure }}. {{ series.period }}. {{ series.scope }} <a href="{{ series.url }}">{{ series.source }}</a></p>{% endif %}

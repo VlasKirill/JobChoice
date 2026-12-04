@@ -1,0 +1,4 @@
+{% extends "quiz/base.html" %}{% block title %}Каталог · {{ name }}{% endblock %}
+{% block content %}<h1>{{ name }}</h1>{% include "quiz/markets.html" %}
+<div class="grid">{% for card in cards %}{% include "quiz/card.html" %}{% endfor %}</div>
+<a class="button" href="{% url 'play' track %}?market={{ market }}">Перейти к квизу</a>{% endblock %}

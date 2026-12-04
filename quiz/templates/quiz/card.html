@@ -1,0 +1,9 @@
+<article class="role"><h2>{{ card.title }}</h2><p>{{ card.description }}</p>
+{% if card.reasons %}<details><summary>Что в ответах указывает на эту роль</summary><ul>{% for reason in card.reasons %}<li>{{ reason }}</li>{% endfor %}</ul></details>{% endif %}
+{% if focus == "all" or focus == "skills" %}<dl><dt>Что освоить</dt><dd>{{ card.skills }}</dd><dt>Попробовать на практике</dt><dd>{{ card.task }}</dd></dl>{% endif %}
+{% if focus == "all" or focus == "growth" %}<dl><dt>Перспектива роста</dt><dd>{{ card.growth }}</dd></dl>{% endif %}
+{% if focus == "all" or focus == "jobs" %}<details{% if mode == 'winner' or focus == 'jobs' %} open{% endif %}><summary>Оплата и возможности на рынке</summary>
+{% include "quiz/salary.html" with series=card.salary rows=card.salary_rows heading="Медиана по грейдам" %}
+{% if card.related_salary %}{% include "quiz/salary.html" with series=card.related_salary rows=card.related_salary_rows heading="Общая статистика по разметке и обучению ИИ" %}{% endif %}
+{% for title, body, source in card.metrics %}<p><strong>{{ title }}</strong><br>{{ body }} <a href="{{ source }}">Источник</a></p>{% endfor %}
+{% if card.search %}<a href="{{ card.search }}">Посмотреть вакансии для начинающих</a>{% elif not card.metrics %}<p>Данные о доступных проектах и странах найма пока не собраны.</p>{% endif %}</details>{% endif %}</article>

@@ -1,0 +1,20 @@
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example
+
+# Окружение Python и кеши
+.venv/
+venv/
+*.py[cod]
+__pycache__/
+.pytest_cache/
+
+# Локальная база данных Django
+db.sqlite3
+db.sqlite3-journal
+
+# Настройки редакторов и локальные артефакты
+.vscode/
+.idea/
+/output/

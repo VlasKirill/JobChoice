@@ -1,0 +1,42 @@
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #193535;
+  background: #f5f6f0;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { border-bottom: 1px solid #cbd4c9; }
+nav, main { width: min(66rem, 92%); margin: auto; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.3rem; padding: 1rem 0; }
+.brand { margin-right: auto; font-weight: 800; font-size: 1.35rem; letter-spacing: -.05em; }
+main { padding: clamp(2rem, 6vw, 5rem) 0; }
+h1, h2, legend { line-height: 1.13; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); max-width: 18ch; margin: .35em 0; }
+h2 { font-size: 1.65rem; margin: .45em 0; }
+.intro { font-size: 1.14rem; max-width: 56ch; margin-bottom: 2.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1rem; margin: 1.5rem 0; }
+article, .panel { background: #fff; border: 1px solid #cbd4c9; border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2.3rem); }
+.track:first-child { background: #e3eee5; }
+.track:last-child { background: #e8eaf4; }
+.panel { max-width: 48rem; margin: 0 auto 1.5rem; }
+small, dt { font-weight: 650; }
+dd { margin: .15rem 0 1rem; }
+a, summary { color: #175c52; }
+summary { cursor: pointer; font-weight: 650; }
+.salary-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .9rem; }
+.salary-table caption { text-align: left; font-weight: 700; }
+.salary-table th, .salary-table td { text-align: left; padding: .35rem .3rem; border-bottom: 1px solid #cbd4c9; }
+.salary-source { font-size: .88rem; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; padding: 0; }
+fieldset label { display: flex; gap: .8rem; align-items: baseline; border: 1px solid #becdc7; border-radius: .55rem; padding: .8rem 1rem; margin: .6rem 0; cursor: pointer; }
+fieldset label:has(:checked) { border-color: #175c52; background: #edf5ed; }
+input, progress { accent-color: #175c52; }
+progress { width: 100%; height: .55rem; margin: 1rem 0 1.6rem; }
+button, .button, select { font: inherit; border-radius: .55rem; padding: .7rem 1rem; }
+button, .button { display: inline-block; background: #195950; color: white; text-decoration: none; border: 0; cursor: pointer; font-weight: 600; margin-top: .65rem; }
+.markets { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0; }
+.markets button { margin: 0; }
+select { max-width: 100%; background: white; border: 1px solid #becdc7; }
+:focus-visible { outline: 3px solid #ac5c13; outline-offset: 3px; }
