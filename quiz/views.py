@@ -107,26 +107,52 @@ def play(request, track):
     ctx = context(request)
     bank = bank_for(track)
     questions = bank["questions"]
+    path = reverse("play", args=[track])
+    filters = {"market": ctx["market"], "focus": ctx["focus"]}
+
+    def step_url(step=None):
+        params = filters if step is None else {**filters, "question": step + 1}
+        return path + "?" + urlencode(params)
+
     if not request.session.session_key:
         request.session.create()
     with transaction.atomic():
         attempt, _ = Attempt.objects.select_for_update().get_or_create(session_key=request.session.session_key, track=track)
-        step = len(attempt.answers)
+        answered = len(attempt.answers)
+        step = answered
+        if "question" in request.GET:
+            try:
+                step = int(request.GET["question"]) - 1
+            except ValueError:
+                return redirect(step_url())
+            if not 0 <= step < min(answered, len(questions)):
+                return redirect(step_url())
+
+        editing = step < answered
         if request.method == "POST":
-            target = reverse("play", args=[track]) + "?" + urlencode({"market": ctx["market"], "focus": ctx["focus"]})
             if request.POST.get("run") != str(attempt.run) or request.POST.get("step") != str(step):
-                return redirect(target)
+                return redirect(step_url())
             action = request.POST.get("action")
-            if action == "restart":
+            target = step_url()
+            if action == "restart" and not editing:
                 attempt.run = uuid.uuid4()
                 attempt.answers = []
                 attempt.preference = ""
-            elif step < len(questions) and action == "answer":
+            elif step < len(questions) and action == ("edit" if editing else "answer"):
                 choices = questions[step]["answers"]
                 choice = request.POST.get("choice")
                 if choice not in {str(i) for i in range(len(choices))}:
                     return HttpResponseBadRequest("Выберите один из предложенных ответов.")
-                attempt.answers.append(int(choice))
+                choice = int(choice)
+                if editing:
+                    if attempt.answers[step] != choice:
+                        attempt.answers[step] = choice
+                        attempt.preference = ""
+                        attempt.run = uuid.uuid4()
+                    if answered < len(questions) and step + 1 < answered:
+                        target = step_url(step + 1)
+                else:
+                    attempt.answers.append(choice)
             elif step == len(questions) and action == "prefer" and not attempt.preference:
                 mode, leaders, _ = evaluate(bank, attempt.answers)
                 choice = request.POST.get("choice")
@@ -137,9 +163,22 @@ def play(request, track):
                 return HttpResponseBadRequest("Действие недоступно.")
             attempt.save()
             return redirect(target)
-    ctx.update(track=track, name=TRACKS[track][0], attempt=attempt, step=step, total=len(questions))
+    ctx.update(
+        track=track,
+        name=TRACKS[track][0],
+        attempt=attempt,
+        step=step,
+        total=len(questions),
+        answered=answered,
+        previous_url=step_url(step - 1) if step else "",
+    )
     if step < len(questions):
-        return render(request, "quiz/question.html", {**ctx, "question": questions[step]})
+        return render(request, "quiz/question.html", {
+            **ctx,
+            "question": questions[step],
+            "editing": editing,
+            "saved_choice": attempt.answers[step] if editing else None,
+        })
     mode, leaders, evidence = evaluate(bank, attempt.answers)
     if attempt.preference in leaders:
         mode, leaders = "winner", [attempt.preference]

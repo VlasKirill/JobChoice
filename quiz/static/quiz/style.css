@@ -36,6 +36,7 @@ input, progress { accent-color: #175c52; }
 progress { width: 100%; height: .55rem; margin: 1rem 0 1.6rem; }
 button, .button, select { font: inherit; border-radius: .55rem; padding: .7rem 1rem; }
 button, .button { display: inline-block; background: #195950; color: white; text-decoration: none; border: 0; cursor: pointer; font-weight: 600; margin-top: .65rem; }
+.quiz-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; }
 .markets { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0; }
 .markets button { margin: 0; }
 select { max-width: 100%; background: white; border: 1px solid #becdc7; }

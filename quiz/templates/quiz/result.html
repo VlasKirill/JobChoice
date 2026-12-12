@@ -1,5 +1,5 @@
 {% extends "quiz/base.html" %}{% block title %}Результат · {{ name }}{% endblock %}
-{% block content %}<small>{{ name }} · Результат</small>
+{% block content %}<div class="quiz-actions"><small>{{ name }} · Результат</small><a href="{{ previous_url }}">Изменить ответы</a></div>
 {% if mode == "winner" %}<h1>Попробуйте это направление</h1>{% if attempt.preference %}<p>Вы выбрали практическую задачу этой роли среди близких результатов.</p>{% endif %}
 {% elif mode == "compare" %}<h1>Вам близки несколько направлений</h1>
 {% if not attempt.preference %}<form class="panel" method="post">{% csrf_token %}{% include "quiz/state.html" %}

@@ -42,6 +42,80 @@ class QuizFlowTests(TestCase):
                 self.assertEqual(len(result.context["cards"]), len(bank["directions"]))
             self.assertEqual(self.client.get(reverse("get_questions_api"), {"track": track}).json(), bank)
 
+    def test_editing_an_earlier_answer_preserves_progress(self):
+        for track in ("main", "ai"):
+            with self.subTest(track=track):
+                url = reverse("play", args=[track])
+                filters = "?market=us&focus=jobs"
+                page = self.client.get(url + filters)
+                self.assertEqual(page.context["previous_url"], "")
+                run = str(page.context["attempt"].run)
+                for step in (0, 1, 2):
+                    response = self.client.post(url + filters, {
+                        "run": run, "step": step, "action": "answer", "choice": 0,
+                    })
+                    self.assertRedirects(response, url + filters, fetch_redirect_response=False)
+
+                page = self.client.get(url + filters)
+                self.assertRedirects(self.client.get(url + filters + "&question=9"), url + filters)
+                for step in (2, 1, 0):
+                    page = self.client.get(page.context["previous_url"])
+                    self.assertEqual(page.context["step"], step)
+                    self.assertEqual(page.context["answered"], 3)
+                    self.assertContains(page, 'name="choice" value="0" checked')
+
+                first_question = url + filters + "&question=1"
+                data = {"run": run, "step": 0, "action": "edit", "choice": 1}
+                self.assertEqual(self.client.post(first_question, {**data, "choice": "-1"}).status_code, 400)
+                response = self.client.post(first_question, data, follow=True)
+                self.assertEqual(response.context["step"], 1)
+                self.assertEqual(response.context["attempt"].answers, [1, 0, 0])
+                self.assertEqual(response.context["market"], "us")
+                self.assertEqual(response.context["focus"], "jobs")
+                self.assertRedirects(self.client.post(first_question, {**data, "choice": 0}), url + filters)
+                self.assertEqual(self.client.get(url + filters).context["attempt"].answers, [1, 0, 0])
+
+    def test_editing_a_completed_quiz_recalculates_its_result(self):
+        track = "ai"
+        url = reverse("play", args=[track])
+        attempt = self.client.get(url).context["attempt"]
+        questions = bank_for(track)["questions"]
+        remaining = {"ml": 2, "prompt": 1}
+        ml_step = None
+        for step, question in enumerate(questions):
+            choice = len(question["answers"]) - 1
+            for index, option in enumerate(question["answers"]):
+                role = next(iter(option["scores"]), None)
+                if remaining.get(role, 0):
+                    remaining[role] -= 1
+                    choice = index
+                    if role == "ml":
+                        ml_step = step
+                    break
+            attempt.answers.append(choice)
+        self.assertEqual(remaining, {"ml": 0, "prompt": 0})
+        attempt.save()
+        result = self.client.post(url, {
+            "run": str(attempt.run), "step": len(questions), "action": "prefer", "choice": "ml",
+        }, follow=True)
+        self.assertEqual(result.context["mode"], "winner")
+        self.assertContains(result, "Изменить ответы")
+        edit_url = result.context["previous_url"]
+        page = self.client.get(edit_url)
+        self.assertEqual(page.context["step"], len(questions) - 1)
+        while page.context["step"] > ml_step:
+            edit_url = page.context["previous_url"]
+            page = self.client.get(edit_url)
+        response = self.client.post(edit_url, {
+            "run": str(attempt.run),
+            "step": ml_step,
+            "action": "edit",
+            "choice": len(questions[ml_step]["answers"]) - 1,
+        }, follow=True)
+        self.assertEqual(response.context["mode"], "explore")
+        self.assertEqual(response.context["attempt"].preference, "")
+        self.assertEqual(response.context["answered"], len(questions))
+
     def test_tiebreak_and_restart(self):
         url = reverse("play", args=["ai"])
         attempt = self.client.get(url).context["attempt"]
